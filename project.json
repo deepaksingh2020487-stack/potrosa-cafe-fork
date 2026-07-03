@@ -1,0 +1,27 @@
+{
+  "overview": "Premium cafe website for POTROSA — From Soil To Soul. A modern, conversion-focused showcase with 10 customer-facing pages, admin dashboard, menu management, reservations, reviews, and gallery.",
+  "features": [
+    "Cinematic hero with brand headline and CTAs",
+    "Visual menu cards with 6 categories and search/filter",
+    "Masonry gallery with lightbox",
+    "Simple reservation inquiry form",
+    "Customer reviews with admin approval",
+    "Protected admin dashboard with role-based access",
+    "Menu, gallery, and content management",
+    "WhatsApp floating button and Google Maps",
+    "Mobile-first premium design"
+  ],
+  "category": "showcase",
+  "tags": [
+    "cafe",
+    "restaurant",
+    "premium",
+    "indian",
+    "menu",
+    "reservations",
+    "admin-dashboard",
+    "reviews",
+    "gallery"
+  ],
+  "last_updated": "2026-06-22T02:53:57.653Z"
+}

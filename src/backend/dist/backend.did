@@ -1,0 +1,245 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type SiteSettings = 
+ record {
+   address: text;
+   brandName: text;
+   enableGallery: bool;
+   enableReservations: bool;
+   enableReviews: bool;
+   facebookUrl: text;
+   googleMapsUrl: text;
+   instagramUrl: text;
+   openingHours: text;
+   phone: text;
+   tagline: text;
+   whatsappNumber: text;
+ };
+type ReviewStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type ReviewInput = 
+ record {
+   name: text;
+   photo: opt ExternalBlob;
+   rating: nat;
+   "text": text;
+ };
+type Review = 
+ record {
+   createdAt: nat;
+   id: nat;
+   name: text;
+   photo: opt ExternalBlob;
+   rating: nat;
+   status: ReviewStatus;
+   "text": text;
+ };
+type ReservationStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   pending;
+ };
+type ReservationInput = 
+ record {
+   date: text;
+   guests: nat;
+   name: text;
+   notes: text;
+   phone: text;
+   time: text;
+ };
+type Reservation = 
+ record {
+   createdAt: nat;
+   date: text;
+   guests: nat;
+   id: nat;
+   name: text;
+   notes: text;
+   phone: text;
+   status: ReservationStatus;
+   time: text;
+ };
+type MenuItemInput = 
+ record {
+   categoryId: nat;
+   description: text;
+   image: opt ExternalBlob;
+   isAvailable: bool;
+   name: text;
+   price: nat;
+   sortOrder: nat;
+ };
+type MenuItem = 
+ record {
+   categoryId: nat;
+   description: text;
+   id: nat;
+   image: opt ExternalBlob;
+   isAvailable: bool;
+   name: text;
+   price: nat;
+   sortOrder: nat;
+ };
+type MenuCategory = 
+ record {
+   id: nat;
+   name: text;
+   sortOrder: nat;
+ };
+type InquiryStatus = 
+ variant {
+   new;
+   read;
+   replied;
+ };
+type InquiryInput = 
+ record {
+   email: text;
+   message: text;
+   name: text;
+   phone: text;
+ };
+type Inquiry = 
+ record {
+   createdAt: nat;
+   email: text;
+   id: nat;
+   message: text;
+   name: text;
+   phone: text;
+   status: InquiryStatus;
+ };
+type GalleryPhotoInput = 
+ record {
+   caption: text;
+   category: text;
+   image: ExternalBlob;
+   sortOrder: nat;
+ };
+type GalleryPhoto = 
+ record {
+   caption: text;
+   category: text;
+   createdAt: nat;
+   id: nat;
+   image: ExternalBlob;
+   sortOrder: nat;
+ };
+type ExternalBlob = blob;
+type AnalyticsOverview = 
+ record {
+   galleryPhotoCount: nat;
+   menuItemCount: nat;
+   pendingReviews: nat;
+   totalInquiries: nat;
+   totalReservations: nat;
+   totalReviews: nat;
+ };
+type AdminUser = 
+ record {
+   createdAt: nat;
+   passwordHash: text;
+   role: AdminRole;
+   username: text;
+ };
+type AdminSession = 
+ record {
+   expiresAt: nat;
+   role: AdminRole;
+   token: text;
+   username: text;
+ };
+type AdminRole = 
+ variant {
+   admin;
+   staff;
+ };
+service : {
+  __adminSessions: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          AdminSession;
+        }) query;
+  __adminUsers: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          AdminUser;
+        }) query;
+  __galleryPhotos: (io: opt nat, count: opt nat) -> (vec GalleryPhoto) query;
+  __inquiries: (io: opt nat, count: opt nat) -> (vec Inquiry) query;
+  __menuCategories: (io: opt nat, count: opt nat) -> (vec MenuCategory) query;
+  __menuItems: (io: opt nat, count: opt nat) -> (vec MenuItem) query;
+  __nextAdminId: () -> (reserved) query;
+  __nextGalleryId: () -> (reserved) query;
+  __nextInquiryId: () -> (reserved) query;
+  __nextMenuId: () -> (reserved) query;
+  __nextReservationId: () -> (reserved) query;
+  __nextReviewId: () -> (reserved) query;
+  __reservations: (io: opt nat, count: opt nat) -> (vec Reservation) query;
+  __reviews: (io: opt nat, count: opt nat) -> (vec Review) query;
+  __siteSettings: () -> (reserved) query;
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  addGalleryPhoto: (photo: GalleryPhotoInput) -> ();
+  addMenuCategory: (name: text, sortOrder: nat) -> ();
+  addMenuItem: (item: MenuItemInput) -> ();
+  adminLogin: (username: text, password: text) -> (opt AdminSession);
+  adminLogout: (token: text) -> ();
+  createAdminUser: (username: text, passwordHash: text, role: AdminRole) ->
+   ();
+  deleteAdminUser: (username: text) -> ();
+  deleteGalleryPhoto: (id: nat) -> ();
+  deleteInquiry: (id: nat) -> ();
+  deleteMenuCategory: (id: nat) -> ();
+  deleteMenuItem: (id: nat) -> ();
+  deleteReservation: (id: nat) -> ();
+  deleteReview: (id: nat) -> ();
+  getAnalyticsOverview: () -> (AnalyticsOverview) query;
+  getGalleryPhotosByCategory: (category: text) -> (vec GalleryPhoto) query;
+  getMenuItem: (id: nat) -> (opt MenuItem) query;
+  getMenuItemsByCategory: (categoryId: nat) -> (vec MenuItem) query;
+  getSiteSettings: () -> (SiteSettings) query;
+  listAdminUsers: () -> (vec AdminUser) query;
+  listApprovedReviews: () -> (vec Review) query;
+  listGalleryPhotos: () -> (vec GalleryPhoto) query;
+  listInquiries: () -> (vec Inquiry) query;
+  listMenuCategories: () -> (vec MenuCategory) query;
+  listMenuItems: () -> (vec MenuItem) query;
+  listReservations: () -> (vec Reservation) query;
+  listReviews: () -> (vec Review) query;
+  searchMenuItems: (searchQuery: text) -> (vec MenuItem) query;
+  submitInquiry: (input: InquiryInput) -> (nat);
+  submitReservation: (input: ReservationInput) -> (nat);
+  submitReview: (input: ReviewInput) -> (nat);
+  updateInquiryStatus: (id: nat, status: InquiryStatus) -> ();
+  updateMenuCategory: (id: nat, name: text, sortOrder: nat) -> ();
+  updateMenuItem: (id: nat, item: MenuItemInput) -> ();
+  updateReservationStatus: (id: nat, status: ReservationStatus) -> ();
+  updateReviewStatus: (id: nat, status: ReviewStatus) -> ();
+  updateSiteSettings: (settings: SiteSettings) -> ();
+  validateAdminSession: (token: text) -> (opt AdminSession) query;
+}

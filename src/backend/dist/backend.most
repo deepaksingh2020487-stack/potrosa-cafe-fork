@@ -1,0 +1,461 @@
+// Version: 4.0.0
+type AdminRole__188511608 = {#admin; #staff};
+type AdminSession__385189963 =
+  {
+    expiresAt : Nat;
+    role : AdminRole__188511608;
+    token : Text;
+    username : Text
+  };
+type AdminUser__586794449 =
+  {
+    createdAt : Nat;
+    passwordHash : Text;
+    role : AdminRole__188511608;
+    username : Text
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type ExternalBlob__365673026 = Blob;
+type GalleryPhoto__1038186183 =
+  {
+    caption : Text;
+    category : Text;
+    createdAt : Nat;
+    id : Nat;
+    image : ExternalBlob__365673026;
+    sortOrder : Nat
+  };
+type InquiryStatus__673445899 = {#new; #read; #replied};
+type Inquiry__954613087 =
+  {
+    createdAt : Nat;
+    email : Text;
+    id : Nat;
+    message : Text;
+    name : Text;
+    phone : Text;
+    status : InquiryStatus__673445899
+  };
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type MenuCategory__447177382 = {id : Nat; name : Text; sortOrder : Nat};
+type MenuItem__25360883 =
+  {
+    categoryId : Nat;
+    description : Text;
+    id : Nat;
+    image : ?ExternalBlob__365673026;
+    isAvailable : Bool;
+    name : Text;
+    price : Nat;
+    sortOrder : Nat
+  };
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__591088289 =
+  {
+    var adminSessions :
+      Map__222667396<Text,
+                      {
+                        expiresAt : Nat;
+                        role : {#admin; #staff};
+                        token : Text;
+                        username : Text
+                      }>;
+    var adminUsers :
+      Map__222667396<Text,
+                      {
+                        createdAt : Nat;
+                        passwordHash : Text;
+                        role : {#admin; #staff};
+                        username : Text
+                      }>;
+    var galleryPhotos :
+      List__560604548<{
+                        caption : Text;
+                        category : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        image : Blob;
+                        sortOrder : Nat
+                      }>;
+    var inquiries :
+      List__560604548<{
+                        createdAt : Nat;
+                        email : Text;
+                        id : Nat;
+                        message : Text;
+                        name : Text;
+                        phone : Text;
+                        status : {#new; #read; #replied}
+                      }>;
+    var menuCategories :
+      List__560604548<{id : Nat; name : Text; sortOrder : Nat}>;
+    var menuItems :
+      List__560604548<{
+                        categoryId : Nat;
+                        description : Text;
+                        id : Nat;
+                        image : ?Blob;
+                        isAvailable : Bool;
+                        name : Text;
+                        price : Nat;
+                        sortOrder : Nat
+                      }>;
+    var nextAdminId : {var value : Nat};
+    var nextGalleryId : {var value : Nat};
+    var nextInquiryId : {var value : Nat};
+    var nextMenuId : {var value : Nat};
+    var nextReservationId : {var value : Nat};
+    var nextReviewId : {var value : Nat};
+    var reservations :
+      List__560604548<{
+                        createdAt : Nat;
+                        date : Text;
+                        guests : Nat;
+                        id : Nat;
+                        name : Text;
+                        notes : Text;
+                        phone : Text;
+                        status : {#cancelled; #confirmed; #pending};
+                        time : Text
+                      }>;
+    var reviews :
+      List__560604548<{
+                        createdAt : Nat;
+                        id : Nat;
+                        name : Text;
+                        photo : ?Blob;
+                        rating : Nat;
+                        status : {#approved; #pending; #rejected};
+                        text : Text
+                      }>;
+    var siteSettings :
+      {
+        var value :
+          {
+            address : Text;
+            brandName : Text;
+            enableGallery : Bool;
+            enableReservations : Bool;
+            enableReviews : Bool;
+            facebookUrl : Text;
+            googleMapsUrl : Text;
+            instagramUrl : Text;
+            openingHours : Text;
+            phone : Text;
+            tagline : Text;
+            whatsappNumber : Text
+          }
+      }
+  };
+type NewActor__743238937 =
+  {
+    var adminSessions :
+      Map__222667396<Text,
+                      {
+                        expiresAt : Nat;
+                        role : {#admin; #staff};
+                        token : Text;
+                        username : Text
+                      }>;
+    var adminUsers :
+      Map__222667396<Text,
+                      {
+                        createdAt : Nat;
+                        passwordHash : Text;
+                        role : {#admin; #staff};
+                        username : Text
+                      }>;
+    var galleryPhotos :
+      List__560604548<{
+                        caption : Text;
+                        category : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        image : Blob;
+                        sortOrder : Nat
+                      }>;
+    var inquiries :
+      List__560604548<{
+                        createdAt : Nat;
+                        email : Text;
+                        id : Nat;
+                        message : Text;
+                        name : Text;
+                        phone : Text;
+                        status : {#new; #read; #replied}
+                      }>;
+    var menuCategories :
+      List__560604548<{id : Nat; name : Text; sortOrder : Nat}>;
+    var menuItems :
+      List__560604548<{
+                        categoryId : Nat;
+                        description : Text;
+                        id : Nat;
+                        image : ?Blob;
+                        isAvailable : Bool;
+                        name : Text;
+                        price : Nat;
+                        sortOrder : Nat
+                      }>;
+    var nextAdminId : {var value : Nat};
+    var nextGalleryId : {var value : Nat};
+    var nextInquiryId : {var value : Nat};
+    var nextMenuId : {var value : Nat};
+    var nextReservationId : {var value : Nat};
+    var nextReviewId : {var value : Nat};
+    var reservations :
+      List__560604548<{
+                        createdAt : Nat;
+                        date : Text;
+                        guests : Nat;
+                        id : Nat;
+                        name : Text;
+                        notes : Text;
+                        phone : Text;
+                        status : {#cancelled; #confirmed; #pending};
+                        time : Text
+                      }>;
+    var reviews :
+      List__560604548<{
+                        createdAt : Nat;
+                        id : Nat;
+                        name : Text;
+                        photo : ?Blob;
+                        rating : Nat;
+                        status : {#approved; #pending; #rejected};
+                        text : Text
+                      }>;
+    var siteSettings :
+      {
+        var value :
+          {
+            address : Text;
+            brandName : Text;
+            enableGallery : Bool;
+            enableReservations : Bool;
+            enableReviews : Bool;
+            facebookUrl : Text;
+            googleMapsUrl : Text;
+            instagramUrl : Text;
+            openingHours : Text;
+            phone : Text;
+            tagline : Text;
+            whatsappNumber : Text
+          }
+      }
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldActor__373780648 =
+  {
+    var adminSessions :
+      Map__222667396<Text,
+                      {
+                        expiresAt : Nat;
+                        role : {#admin; #staff};
+                        token : Text;
+                        username : Text
+                      }>;
+    var adminUsers :
+      Map__222667396<Text,
+                      {
+                        createdAt : Nat;
+                        passwordHash : Text;
+                        role : {#admin; #staff};
+                        username : Text
+                      }>;
+    var galleryPhotos :
+      List__560604548<{
+                        caption : Text;
+                        category : Text;
+                        createdAt : Nat;
+                        id : Nat;
+                        image : Blob;
+                        sortOrder : Nat
+                      }>;
+    var inquiries :
+      List__560604548<{
+                        createdAt : Nat;
+                        email : Text;
+                        id : Nat;
+                        message : Text;
+                        name : Text;
+                        phone : Text;
+                        status : {#new; #read; #replied}
+                      }>;
+    var menuCategories :
+      List__560604548<{id : Nat; name : Text; sortOrder : Nat}>;
+    var menuItems :
+      List__560604548<{
+                        categoryId : Nat;
+                        description : Text;
+                        id : Nat;
+                        image : ?Blob;
+                        isAvailable : Bool;
+                        name : Text;
+                        price : Nat;
+                        sortOrder : Nat
+                      }>;
+    var nextAdminId : {var value : Nat};
+    var nextGalleryId : {var value : Nat};
+    var nextInquiryId : {var value : Nat};
+    var nextMenuId : {var value : Nat};
+    var nextReservationId : {var value : Nat};
+    var nextReviewId : {var value : Nat};
+    var reservations :
+      List__560604548<{
+                        createdAt : Nat;
+                        date : Text;
+                        guests : Nat;
+                        id : Nat;
+                        name : Text;
+                        notes : Text;
+                        phone : Text;
+                        status : {#cancelled; #confirmed; #pending};
+                        time : Text
+                      }>;
+    var reviews :
+      List__560604548<{
+                        createdAt : Nat;
+                        id : Nat;
+                        name : Text;
+                        photo : ?Blob;
+                        rating : Nat;
+                        status : {#approved; #pending; #rejected};
+                        text : Text
+                      }>;
+    var siteSettings :
+      {
+        var value :
+          {
+            address : Text;
+            brandName : Text;
+            enableGallery : Bool;
+            enableReservations : Bool;
+            enableReviews : Bool;
+            facebookUrl : Text;
+            googleMapsUrl : Text;
+            instagramUrl : Text;
+            openingHours : Text;
+            phone : Text;
+            tagline : Text;
+            whatsappNumber : Text
+          }
+      }
+  };
+type OldActor__958606289 = {};
+type ReservationStatus__703841619 = {#cancelled; #confirmed; #pending};
+type Reservation__791493290 =
+  {
+    createdAt : Nat;
+    date : Text;
+    guests : Nat;
+    id : Nat;
+    name : Text;
+    notes : Text;
+    phone : Text;
+    status : ReservationStatus__703841619;
+    time : Text
+  };
+type ReviewStatus__64633179 = {#approved; #pending; #rejected};
+type Review__1059295586 =
+  {
+    createdAt : Nat;
+    id : Nat;
+    name : Text;
+    photo : ?ExternalBlob__365673026;
+    rating : Nat;
+    status : ReviewStatus__64633179;
+    text : Text
+  };
+type SiteSettings__359912925 =
+  {
+    address : Text;
+    brandName : Text;
+    enableGallery : Bool;
+    enableReservations : Bool;
+    enableReviews : Bool;
+    facebookUrl : Text;
+    googleMapsUrl : Text;
+    instagramUrl : Text;
+    openingHours : Text;
+    phone : Text;
+    tagline : Text;
+    whatsappNumber : Text
+  };
+{
+  "20250622_000000_InitialState" :
+    (_old : OldActor__958606289) -> NewActor__591088289;
+  "20250622_120000_UpdatePhoneNumber" :
+    (old : OldActor__373780648) -> NewActor__743238937
+}
+actor  {
+  stable adminSessions :
+    {
+      var root : Node__1000929467<Text, AdminSession__385189963>;
+      var size : Nat__1040412405
+    };
+  stable adminUsers :
+    {
+      var root : Node__1000929467<Text, AdminUser__586794449>;
+      var size : Nat__1040412405
+    };
+  stable galleryPhotos :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?GalleryPhoto__1038186183]];
+      var elementIndex : Nat__1040412405
+    };
+  stable inquiries :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Inquiry__954613087]];
+      var elementIndex : Nat__1040412405
+    };
+  stable menuCategories :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?MenuCategory__447177382]];
+      var elementIndex : Nat__1040412405
+    };
+  stable menuItems :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?MenuItem__25360883]];
+      var elementIndex : Nat__1040412405
+    };
+  stable nextAdminId : {var value : Nat};
+  stable nextGalleryId : {var value : Nat};
+  stable nextInquiryId : {var value : Nat};
+  stable nextMenuId : {var value : Nat};
+  stable nextReservationId : {var value : Nat};
+  stable nextReviewId : {var value : Nat};
+  stable reservations :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Reservation__791493290]];
+      var elementIndex : Nat__1040412405
+    };
+  stable reviews :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Review__1059295586]];
+      var elementIndex : Nat__1040412405
+    };
+  stable siteSettings : {var value : SiteSettings__359912925}
+};
